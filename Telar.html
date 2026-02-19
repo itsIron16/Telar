@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Diego Rinta">
+    <title>Cronología: La Evolución del Telar</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --line-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header h2 {
+            font-weight: 300;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Timeline Layout --- */
+        .timeline-wrapper {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Linea Central */
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--line-color);
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Contenedores de hitos */
+        .milestone {
+            margin-bottom: 60px;
+            position: relative;
+            width: 50%;
+            padding: 0 40px;
+        }
+
+        .milestone.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .milestone.right {
+            left: 50%;
+            text-align: left;
+        }
+
+        /* Puntos decorativos en la línea */
+        .milestone::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        .milestone.left::after { right: -10px; }
+        .milestone.right::after { left: -10px; }
+
+        /* Tarjeta de contenido */
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .date {
+            display: inline-block;
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* --- Fuentes --- */
+        .sources-section {
+            background: #f1f5f9;
+            padding: 60px 20px;
+            margin-top: 40px;
+        }
+
+        .sources-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .sources-container h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .source-item {
+            background: var(--white);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: black;
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .timeline-wrapper::before {
+                left: 30px;
+            }
+
+            .milestone {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 20px;
+                text-align: left !important;
+            }
+
+            .milestone.right, .milestone.left {
+                left: 0;
+            }
+
+            .milestone::after {
+                left: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Historia de la Evolución del Telar</h1>
+        <h2>Por Diego Rinta Rodríguez - Grado 1003</h2> 
+        <p>Un análisis técnico-histórico sobre cómo el entrelazamiento de hilos transformó la civilización y dio origen a la lógica computacional moderna.</p>
+    </header>
+
+    <main class="timeline-wrapper">
+
+        <!-- 1. Paleolítico -->
+        <article class="milestone left">
+            <div class="card">
+                <span class="date">40,000 - 27,000 a.C</span>
+                <h2>Horizonte Paleolítico</h2>
+                <p>En Dolní Věstonice se hallan evidencias de impresiones textiles en arcilla. Antes del marco del telar, los humanos manipulaban gramíneas y cuerdas mediante torsión manual.</p>
+            </div>
+        </article>
+
+        <!-- 2. Neolítico -->
+        <article class="milestone right">
+            <div class="card">
+                <span class="date">7,000 - 3,000 a.C</span>
+                <h2>Telar de Pesas y Suelo</h2>
+                <p>Nacen los telares verticales en Mesopotamia y Anatolia (Çatalhöyük). Se utilizaban "golos" (pesas de piedra) para tensar la urdimbre. En Egipto surge el telar horizontal de suelo para procesar linos finos.</p>
+            </div>
+        </article>
+
+        <!-- 3. India y China -->
+        <article class="milestone left">
+            <div class="card">
+                <span class="date">Siglos V - XI d.C</span>
+                <h2>Mecanización por Pedales</h2>
+                <p>Aparece el "telar de fosa" en la India y telares de marco en China. El uso de pedales libera las manos del tejedor, marcando un hito en la ergonomía y velocidad de producción.</p>
+            </div>
+        </article>
+
+        <!-- 4. Edad Media -->
+        <article class="milestone right">
+            <div class="card">
+                <span class="date">Siglos XI - XIII</span>
+                <h2>Revolución de los Gremios</h2>
+                <p>El telar horizontal con lizos y pedales se estandariza en Europa. La producción pasa de ser una labor doméstica a una profesión gremial urbana en centros como Flandes e Italia.</p>
+            </div>
+        </article>
+
+        <!-- 5. Siglo XVIII -->
+        <article class="milestone left">
+            <div class="card">
+                <span class="date">1733 - 1785</span>
+                <h2>Mecanización Industrial</h2>
+                <p>John Kay inventa la lanzadera volante (1733), duplicando la producción. Posteriormente, Edmund Cartwright patenta el primer telar mecánico accionado por vapor (1785), eliminando la fuerza humana.</p>
+            </div>
+        </article>
+
+        <!-- 6. Jacquard -->
+        <article class="milestone right">
+            <div class="card">
+                <span class="date">1804</span>
+                <h2>Programación Binaria</h2>
+                <p>Joseph Marie Jacquard introduce las tarjetas perforadas. Este sistema permitió automatizar patrones complejos y sentó las bases lógicas (agujero/no agujero) de la computación moderna.</p>
+            </div>
+        </article>
+
+        <!-- 7. Era Moderna -->
+        <article class="milestone left">
+            <div class="card">
+                <span class="date">1955 - Actualidad</span>
+                <h2>Industria 4.0 y Tejido 3D</h2>
+                <p>Surgen telares de proyectil, pinzas y chorro de aire (Vladimir Svaty). Hoy, el tejido 3D y sistemas CAD/CAM producen materiales para medicina y la industria aeroespacial.</p>
+            </div>
+        </article>
+
+    </main>
+
+    <section class="sources-section">
+        <div class="sources-container">
+            <h3>Bibliografía y Fuentes Técnicas</h3>
+            <div class="source-item">
+                <strong>Barber, E. J. W. (1991).</strong> <i>Prehistoric Textiles: The Development of Cloth in the Neolithic and Bronze Ages.</i> Princeton University Press.
+            </div>
+            <div class="source-item">
+                <strong>Jenkins, D. (2003).</strong> <i>The Cambridge History of Western Textiles.</i> Cambridge University Press.
+            </div>
+            <div class="source-item">
+                <strong>Essinger, J. (2004).</strong> <i>Jacquard's Web: How a Hand-Loom Led to the Birth of the Information Age.</i> Oxford University Press.
+            </div>
+            <div class="source-item">
+                <strong>Polaris Market Research (2025).</strong> <i>3D Weaving Market Trends, Growth Opportunity, 2025-2034.</i>
+            </div>
+            <div class="source-item">
+                <strong>Emerald Publishing.</strong> <i>Technological advancements and the role of artificial intelligence in textile material.</i>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Diego Andres Rinta Rodriguez - Grado 1003 - 2026</p>
+    </footer>
+
+</body>
+</html>
